@@ -1,0 +1,141 @@
+.location-detector {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.location-status {
+  background: white;
+  border-radius: 12px;
+  padding: 2rem;
+  max-width: 400px;
+  margin: 1rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.location-detecting {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.location-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #e5e7eb;
+  border-top: 3px solid #3b82f6;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.location-detecting p {
+  font-family: 'Noto Sans Devanagari', sans-serif;
+  color: #6b7280;
+  margin: 0;
+}
+
+.location-permission {
+  text-align: center;
+}
+
+.permission-content h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: #1f2937;
+  font-family: 'Noto Sans Devanagari', sans-serif;
+}
+
+.permission-content p {
+  color: #6b7280;
+  margin-bottom: 1.5rem;
+  font-family: 'Noto Sans Devanagari', sans-serif;
+}
+
+.permission-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.allow-button {
+  background: #3b82f6;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  font-family: 'Noto Sans Devanagari', sans-serif;
+}
+
+.allow-button:hover {
+  background: #2563eb;
+}
+
+.skip-button {
+  background: #f3f4f6;
+  color: #374151;
+  border: 1px solid #d1d5db;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'Noto Sans Devanagari', sans-serif;
+}
+
+.skip-button:hover {
+  background: #e5e7eb;
+  border-color: #9ca3af;
+}
+
+.location-error {
+  text-align: center;
+  color: #dc2626;
+  font-family: 'Noto Sans Devanagari', sans-serif;
+}
+
+.location-error p {
+  margin: 0;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Mobile responsive */
+@media (max-width: 480px) {
+  .location-status {
+    margin: 0.5rem;
+    padding: 1.5rem;
+  }
+  
+  .permission-buttons {
+    flex-direction: column;
+  }
+  
+  .allow-button,
+  .skip-button {
+    width: 100%;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .location-spinner {
+    animation: none;
+    border-top-color: #3b82f6;
+  }
+}
