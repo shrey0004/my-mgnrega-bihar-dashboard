@@ -302,9 +302,24 @@ app.get("*", (req, res) => {
   res.sendFile(path.join(__dirname, "client/build", "index.html"));
 });
 
-// Initial data sync on server start
-syncData();
+// Initial data sync on server start (only in development)
+if (process.env.NODE_ENV !== 'production') {
+  syncData();
+}
 
-app.listen(PORT, () => {
+// For Vercel deployment
+if (process.env.NODE_ENV === 'production') {
+  // Serve static files from React build
+  app.use(express.static(path.join(__dirname, 'client/build')));
+  
+  app.get('*', (req, res) => {
+    res.sendFile(path.join(__dirname, 'client/build', 'index.html'));
+  });
+}
+
+const server = app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
+
+// Export for Vercel
+module.exports = app;
