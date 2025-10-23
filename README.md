@@ -2,6 +2,13 @@
 
 **हमारी आवाज, हमारे अधिकार** - A production-ready web application for visualizing MGNREGA performance data for Bihar districts.
 
+[![Live Demo](https://img.shields.io/badge/Live-Demo-brightgreen)](http://your-domain.com)
+[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Node.js](https://img.shields.io/badge/Node.js-18+-green.svg)](https://nodejs.org/)
+[![React](https://img.shields.io/badge/React-18+-blue.svg)](https://reactjs.org/)
+
+![MGNREGA Bihar Dashboard](https://via.placeholder.com/800x400/1e40af/ffffff?text=MGNREGA+Bihar+Dashboard)
+
 ## 🎯 Project Overview
 
 This application provides an accessible, user-friendly interface for rural citizens of Bihar to understand their district's performance in the MGNREGA (Mahatma Gandhi National Rural Employment Guarantee Act) program. The dashboard presents complex government data in simple, visual formats suitable for low-literacy populations.
